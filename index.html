@@ -270,7 +270,7 @@ main{padding:22px 0 140px}
 <header class="barra">
   <div class="cont"><span class="logo">EMPRENDE<i></i></span><span class="paso-n" id="pasoN"><b>Inicio</b></span></div>
   <div class="avance" id="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="cupo" role="region" aria-label="Cupo del live"><div class="cont"><p><span class="vivo" aria-hidden="true"></span><b>¿Estás en el live?</b> Cupos limitados, solo para los que están en vivo.</p><a data-wa="Hola Samantha, vengo del live de Pablo y quiero el cupo 🔥" href="https://wa.me/593968275952" target="_blank" rel="noopener">Quiero el cupo</a></div></div>
+  <div class="cupo" role="region" aria-label="Cupo del live"><div class="cont"><p><span class="vivo" aria-hidden="true"></span><b>¿Estás en el live?</b> Cupos limitados, solo para los que están en vivo.</p><a data-num="593985327319" data-wa="Hola Pablo, vengo del live y quiero el cupo 🔥" href="https://wa.me/593985327319" target="_blank" rel="noopener">Quiero el cupo</a></div></div>
 </header>
 
 <main class="cont">
@@ -284,8 +284,8 @@ main{padding:22px 0 140px}
   </div>
   <p class="lead">En Ecuador, <b>sin comprar mercadería</b>: el cliente paga cuando recibe y <b>un bot atiende tu WhatsApp</b>. Te lo enseño paso a paso, y al final decides si empiezas.</p>
   <div class="ya">
-    <a class="btn cupo-btn" data-wa="Hola Samantha, vengo del live de Pablo y quiero el cupo 🔥" href="https://wa.me/593968275952" target="_blank" rel="noopener">🔥 Quiero el cupo del live</a>
-    <p class="chica">Es para los que están conmigo en el live. Tocas el botón, se abre WhatsApp con el mensaje listo para Samantha y solo lo envías. Los cupos son limitados.</p>
+    <a class="btn cupo-btn" data-num="593985327319" data-wa="Hola Pablo, vengo del live y quiero el cupo 🔥" href="https://wa.me/593985327319" target="_blank" rel="noopener">🔥 Quiero el cupo del live</a>
+    <p class="chica">Es para los que están conmigo en el live. Tocas el botón, se abre mi WhatsApp con el mensaje listo y solo lo envías. Los cupos son limitados.</p>
     <button class="btn sec" type="button" data-ir="6">Ver los planes sin hacer el recorrido</button>
   </div>
   <div class="pruebas">
@@ -490,7 +490,7 @@ main{padding:22px 0 140px}
     try { if (c) localStorage.setItem('emx-vendedor', c); else c = localStorage.getItem('emx-vendedor') || ''; } catch (e) {}
     return c;
   })();
-  $$('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(a.dataset.wa + ORIGEN + (VEND ? '\nCódigo de vendedor: ' + VEND : '')); });
+  $$('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + (a.dataset.num || NUM) + '?text=' + encodeURIComponent(a.dataset.wa + ORIGEN + (VEND ? '\nCódigo de vendedor: ' + VEND : '')); });
   // contacto sin obligar el recorrido (2 dic 2026): el botón lleva directo a los planes
   $$('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { ir(+b.dataset.ir); }); });
 
