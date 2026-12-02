@@ -247,6 +247,18 @@ main{padding:22px 0 140px}
 @keyframes late{50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(163,230,53,.25)}}
 .ok-toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;background:var(--marca);color:var(--marca-ink);font-family:var(--display);font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:toast 2.2s var(--ease) both;pointer-events:none;white-space:nowrap}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-14px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+/* cupo del live (2 dic 2026) */
+.cupo{background:linear-gradient(90deg,#e0103a,#ff6a00);color:#fff}
+.cupo .cont{display:flex;align-items:center;justify-content:space-between;gap:10px;height:auto;padding-top:8px;padding-bottom:8px}
+.cupo p{margin:0;font-size:.82rem;line-height:1.25;color:#fff}
+.cupo .vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:middle;animation:vivo 1s ease 12 alternate}
+.cupo a{flex:none;background:#fff;color:#c4001f;font-weight:800;border-radius:999px;padding:10px 16px;text-decoration:none;font-size:.92rem;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:pulso .8s ease 8 alternate}
+.ya{display:grid;gap:10px;margin:18px 0 8px}
+.ya .chica{margin:0}
+.btn.cupo-btn{background:linear-gradient(90deg,#e0103a,#ff6a00);color:#fff;font-size:1.15rem;box-shadow:0 8px 24px rgba(224,16,58,.35);animation:pulso .8s ease 8 alternate}
+@keyframes vivo{to{opacity:.25}}
+@keyframes pulso{to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.cupo a,.btn.cupo-btn,.cupo .vivo{animation:none}}
 </style>
 </head>
 <body>
@@ -258,6 +270,7 @@ main{padding:22px 0 140px}
 <header class="barra">
   <div class="cont"><span class="logo">EMPRENDE<i></i></span><span class="paso-n" id="pasoN"><b>Inicio</b></span></div>
   <div class="avance" id="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cupo" role="region" aria-label="Cupo del live"><div class="cont"><p><span class="vivo" aria-hidden="true"></span><b>¿Estás en el live?</b> Cupos limitados, solo para los que están en vivo.</p><a data-wa="Hola Samantha, vengo del live de Pablo y quiero el cupo 🔥" href="https://wa.me/593968275952" target="_blank" rel="noopener">Quiero el cupo</a></div></div>
 </header>
 
 <main class="cont">
@@ -270,6 +283,11 @@ main{padding:22px 0 140px}
     <img class="px" src="img/img0.webp" width="110" height="110" alt="Pablo, en el pixel art de la Academia">
   </div>
   <p class="lead">En Ecuador, <b>sin comprar mercadería</b>: el cliente paga cuando recibe y <b>un bot atiende tu WhatsApp</b>. Te lo enseño paso a paso, y al final decides si empiezas.</p>
+  <div class="ya">
+    <a class="btn cupo-btn" data-wa="Hola Samantha, vengo del live de Pablo y quiero el cupo 🔥" href="https://wa.me/593968275952" target="_blank" rel="noopener">🔥 Quiero el cupo del live</a>
+    <p class="chica">Es para los que están conmigo en el live. Tocas el botón, se abre WhatsApp con el mensaje listo para Samantha y solo lo envías. Los cupos son limitados.</p>
+    <button class="btn sec" type="button" data-ir="6">Ver los planes sin hacer el recorrido</button>
+  </div>
   <div class="pruebas">
     <div><b>489</b><span>chats que atendió el bot en un día</span></div>
     <div><b>44</b><span>pedidos confirmados en 3 días</span></div>
@@ -473,6 +491,8 @@ main{padding:22px 0 140px}
     return c;
   })();
   $$('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(a.dataset.wa + ORIGEN + (VEND ? '\nCódigo de vendedor: ' + VEND : '')); });
+  // contacto sin obligar el recorrido (2 dic 2026): el botón lleva directo a los planes
+  $$('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { ir(+b.dataset.ir); }); });
 
   /* ---------- estado guardado en este teléfono ---------- */
   var E = { paso: 0, hecho: {} };
